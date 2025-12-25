@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NewsApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>News Application</h1>
+    <div class="controls">
+      <input id="searchInput" placeholder="Search news..." />
+      <button id="searchBtn">Search</button>
+
+      <!-- History -->
+      <div class="menu three-dots" title="History">
+        <button id="dotsBtn">⋮</button>
+        <div id="historyMenu" class="menu-content hidden">
+          <div class="history-box">
+            <div class="history-header">
+              <h3>Search History</h3>
+              <div class="history-actions">
+                <button id="clearHistoryBtn">Clear</button>
+                <button id="closeHistoryBtn">Close</button>
+              </div>
+            </div>
+            <ul id="historyList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Favorites -->
+      <div class="menu favorites" title="Favorites">
+        <button id="favoritesBtn">Favorites⭐</button>
+        <div id="favoritesMenu" class="menu-content hidden">
+          <div class="favorites-box">
+            <div class="favorites-header">
+              <h3>Favorites</h3>
+              <!-- <button id="closeFavoritesBtn">Close</button> -->
+            </div>
+            <ul id="favoritesList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth buttons
+      <button id="loginBtn">Login</button>
+      <button id="registerBtn">Register</button>
+      <button id="logoutBtn" class="hidden">Logout</button> -->
+
+      <!-- Dark mode -->
+      <button id="darkToggle">🌙</button>
+    </div>
+  </header>
+
+  <!-- Categories -->
+  <nav class="categories">
+    <button data-cat="technology">Technology</button>
+    <button data-cat="business">Business</button>
+    <button data-cat="sports">Sports</button>
+    <button data-cat="entertainment">Entertainment</button>
+    <button data-cat="health">Health</button>
+  </nav>
+
+  <!-- Filters -->
+  <section class="filters">
+    <label>From: <input type="date" id="fromDate" /></label>
+    <label>To: <input type="date" id="toDate" /></label>
+    <label>Language:
+      <select id="language">
+        <option value="">Any</option>
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+      </select>
+    </label>
+    <label>Source: <input id="source" placeholder="source id (e.g. bbc-news)" /></label>
+    <button id="applyFilters">Apply</button>
+  </section>
+
+  <!-- Main -->
+  <main>
+    <section id="trending">
+      <h2>Trending</h2>
+      <div id="trendingList"></div>
+    </section>
+
+    <section id="newsContainer"></section>
+    <div id="loading" class="hidden">Loading...</div>
+  </main>
+
+  <!-- Auth Modal
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="authTitle">Login</h3>
+      <input id="authUsername" type="text" placeholder="Username" />
+      <input id="authPassword" type="password" placeholder="Password" />
+      <div class="auth-actions">
+        <button id="authSubmit">Submit</button>
+        <button id="authClose">Close</button>
+      </div>
+    </div>
+  </div> -->
+
+  <script src="app.js"></script>
+</body>
+</html>
+
